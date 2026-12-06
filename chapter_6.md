@@ -1,11 +1,37 @@
 # Chapter 6 The Memory Hierarchy
 
+1. [6.1 Storage Technologies](#61-storage-technologies)
+    1. [Pages 631-632, Practice Problem 6.4](#pages-631-632-practice-problem-64)
+    2. [Pages 637-638, Practice Problem 6.5](#pages-637-638-practice-problem-65)
+
 1. [6.5 Writing Cache-Friendly Code Section](#65-writing-cache-friendly-code-section)
-    1. [Pages 673-675, Practical Problems 6.18, 6.19, 6.20](#pages-673-675-practical-problems-618-619-620)
+    1. [Pages 673-675, Practice Problems 6.18, 6.19, 6.20](#pages-673-675-practice-problems-618-619-620)
+
+## 6.1 Storage Technologies
+
+### Pages 631-632, Practice Problem 6.4
+
+The answer assumes that the file consists of 10000 512-byte logical blocks,
+whereas it actually consists of 2048 512-byte logical blocks (1 MB).
+
+Actual answers:
+
+- A. 6 + 2.3 + (2048 / 5000) * 4.61 = 10.19 ms
+- B. 2048 * (6 + 2.3) = 16998.4 ms
+
+### Pages 637-638, Practice Problem 6.5
+
+The answers are calculated with incorrect write rates.
+
+Actual answers:
+
+- A. 8.64 years
+- B. 13.4 years
+- C. 17534.25 years
 
 ## 6.5 Writing Cache-Friendly Code Section
 
-### Pages 673-675, Practical Problems 6.18, 6.19, 6.20
+### Pages 673-675, Practice Problems 6.18, 6.19, 6.20
 
 All three solutions are written for these definitions of `algae_position` and
 `grid`, where `sizeof(long)` is 16:
