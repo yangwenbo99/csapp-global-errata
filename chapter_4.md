@@ -1,7 +1,16 @@
+# Chapter 4 Processor Architecture
+
 1. [Section 4.1 The Y64-86 Instruction Set Architecture](#section-41-the-y6486-instruction-set-architecture)
+    1. [Page 396, Practice Problem 4.2](#page-396-practice-problem-42)
     1. [Page 406, Practice Problem 4.4](#page-406-practice-problem-44)
 
 ## Section 4.1 The Y64-86 Instruction Set Architecture
+
+### Page 396, Practice Problem 4.2
+
+Byte Sequence A. is missing 0x00 at the end.
+
+Byte Sequence B. is missing 0x90 at the end.
 
 ### Page 406, Practice Problem 4.4
 
