@@ -22,6 +22,8 @@
     1. [Page 311, Practice Problem 3.44](#page-311-practice-problem-344)
     1. [Page 311, Practice Problem 3.45](#page-311-practice-problem-345)
    		1. [Aside: How can I verify this?](#aside-how-can-i-verify-this)
+1. [Section 3.11 Floating-Point Code](#section-311-floating-point-code)
+    1. [Page 331, Figure 3.45](#page-331-figure-345)
 
 <!-- vim-markdown-toc -->
 
@@ -326,3 +328,10 @@ int main()
     return 0;
 }
 ```
+
+## Section 3.11 Floating-Point Code
+
+### Page 331, Figure 3.45
+
+The low-order 128-bit register of `%ymm13` is written as `%ymm13`, whereas it
+should be `%xmm13`.
