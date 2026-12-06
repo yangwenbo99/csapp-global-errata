@@ -1,7 +1,7 @@
 # Chapter 6 The Memory Hierarchy
 
 1. [6.5 Writing Cache-Friendly Code Section](#65-writing-cache-friendly-code-section)
-  1. [Pages 673-675, Practical Problems 6.18, 6.19, 6.20](#pages-673-675-practical-problems-618-619-620)
+    1. [Pages 673-675, Practical Problems 6.18, 6.19, 6.20](#pages-673-675-practical-problems-618-619-620)
 
 ## 6.5 Writing Cache-Friendly Code Section
 
