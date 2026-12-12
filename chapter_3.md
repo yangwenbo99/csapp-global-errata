@@ -113,6 +113,10 @@ cond:
 
 The fifth line should be changed to `  cmpq  (%rsi), %rdi`
 
+The bit-width suffixes are all wrong.
+It should be w - for 2 byte word instead of q for 8 bytes and the associated register bits (%di instead of %rdi etc).
+Otherwise unrelated byte indices would be accessed, compared and stored, let alone actually run without any errors.
+
 ### Page 255, Practice Problem 3.21
 
 In the solution: `else if (y > 10)` should be changed to `else if (y >= 10)`, correctly matching the `cmovge` instruction in the assembly code. For y > 10 to be correct, the assembly instruction would have to be cmovg instead.
