@@ -9,6 +9,7 @@
 1. [Section 3.6 Control](#section-36-control)
     1. [Page 240, Practical Problem 3.13 (corrected)](#page-240-practical-problem-313-corrected)
     1. [Page 248, Practice Problem 3.16](#page-248-practice-problem-316)
+    1. [Page 249, Practice Problem 3.18](#page-249-practice-problem-318)
     1. [Page 255, Practice Problem 3.21](#page-255-practice-problem-321)  
     1. [Page 258, Practice Problem 3.23](#page-258-practice-problem-323)
     1. [Page 264, Practice Problem 3.26](#page-264-practice-problem-326) 
@@ -112,6 +113,51 @@ cond:
 ```
 
 The fifth line should be changed to `  cmpq  (%rsi), %rdi`
+
+
+### Page 249, Practice Problem 3.18
+
+The assembly code shown for `short test(short x, short y, short z)` has multiple errors:
+
+1. **Wrong operand sizes:** Uses `q` suffixes and 64-bit registers (`%rdi`, `%rsi`, `%rdx`, `%rax`) for 2-byte `short` variables instead of 16-bit (`w` / `%di`, `%si`, `%dx`, `%ax`) or 32-bit promoted (`l` / `%edi`, `%esi`, `%edx`, `%eax`) operands.
+2. **Invalid `idiv` syntax:** `idiv` takes only **one** operand (the divisor), not two (`idivq %rdx, %rax` fails to assemble).
+3. **Missing sign-extension & register collision:** Before `idiv`, the dividend in `%ax`/`%eax` must be sign-extended into `%dx:%ax` (`cwd`) or `%edx:%eax` (`cltd`), and argument `z` (passed in `%rdx`) must be moved to another register first so it isn't overwritten or treated as the upper bits of the dividend.
+
+**Corrected x86-64 Assembly (`gcc -Og`):**
+
+```assembly
+# short test(short x, short y, short z)
+# x in %edi, y in %esi, z in %edx
+test:
+    movl    %edx, %ecx          # save z in %ecx so %edx is free for division
+    cmpw    \$5, %dx             # compare z : 5
+    jle     .L2
+    cmpw    \$2, %si             # compare y : 2
+    jle     .L3
+    movswl  %di, %eax           # sign-extend x to 32-bit %eax
+    cltd                        # sign-extend %eax into %edx:%eax
+    idivl   %ecx                # divide by z; quotient in %eax
+    ret
+.L3:
+    movswl  %di, %eax           # sign-extend x to 32-bit %eax
+    movswl  %si, %esi           # sign-extend y to 32-bit %esi
+    cltd                        # sign-extend %eax into %edx:%eax
+    idivl   %esi                # divide by y; quotient in %eax
+    ret
+.L2:
+    cmpw    \$3, %dx             # compare z : 3
+    jge     .L4
+    movswl  %dx, %eax           # sign-extend z to 32-bit %eax
+    movswl  %si, %esi           # sign-extend y to 32-bit %esi
+    cltd                        # sign-extend %eax into %edx:%eax
+    idivl   %esi                # divide by y; quotient in %eax
+    ret
+.L4:
+    leal    (%rdx,%rsi), %eax   # %eax = z + y
+    subl    %edi, %eax          # %eax = z + y - x (lower 16 bits in %ax)
+    ret
+```
+
 
 ### Page 255, Practice Problem 3.21
 
