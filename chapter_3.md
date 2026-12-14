@@ -100,22 +100,26 @@ setne %al
 
 
 ### Page 248, Practice Problem 3.16
-```asm
+
+The assembly code shown for `void cond(short a, short *p)` has two errors:
+
+1. **Swapped registers on `cmp`:** `cmpq %rsi, (%rdi)` dereferences `a` (`%rdi`) instead of pointer `p` (`%rsi`), and compares against the pointer address rather than `a`.
+2. **Wrong operand sizes for `short`:** Uses `q` suffixes (`testq`, `cmpq`, `movq`) and 64-bit value registers (`%rdi`) for 2-byte `short` variables instead of `w` suffixes and the 16-bit register `%di`. Using `movq %rdi, (%rsi)` overwrites 8 bytes at `*p` instead of 2 bytes. *(Note: pointer dereferences like `(%rsi)` still use the 64-bit register since memory addresses are 8 bytes.)*
+
+**Corrected Assembly:**
+
+```assembly
+# void cond(short a, short *p)
+# a in %di, p in %rsi
 cond:
-  testq %rdi, %rdi
-  je    .L1
-  cmpq  %rsi, (%rdi)
-  jle   .L1
-  movq  %rdi, (%rsi)
+    testw   %di, %di        # test 2-byte value a
+    je      .L1
+    cmpw    %di, (%rsi)     # compare 2-byte value *p with 2-byte a
+    jge     .L1
+    movw    %di, (%rsi)     # write 2 bytes of a into *p
 .L1:
-  rep; ret
+    rep; ret
 ```
-
-The fifth line should be changed to `  cmpq  (%rsi), %rdi`
-
-The bit-width suffixes are all wrong.
-It should be w - for 2 byte word instead of q for 8 bytes and the associated register bits (%di instead of %rdi etc).
-Otherwise unrelated byte indices would be accessed, compared and stored, let alone actually run without any errors.
 
 ### Page 255, Practice Problem 3.21
 
