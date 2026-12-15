@@ -115,7 +115,34 @@ The fifth line should be changed to `  cmpq  (%rsi), %rdi`
 
 ### Page 255, Practice Problem 3.21
 
-In the solution: `else if (y > 10)` should be changed to `else if (y >= 10)`, correctly matching the `cmovge` instruction in the assembly code. For y > 10 to be correct, the assembly instruction would have to be cmovg instead.
+1. Uses `%rbx` instead of return register `%rax` (`%ax`).
+2. Leaves `q` (64-bit) suffixes on `short` (16-bit) types.
+3. Invalid 2-operand `idivq %rsi, %rdi` (should be 1-operand `idiv` after sign-extension).
+4. Solution uses `y > 10`, but `cmovge` checks `y >= 10`.
+
+```assembly
+# short test(short x, short y) — x in %di, y in %si
+test:
+    leal    12(%rsi), %eax    # val = y + 12
+    testw   %di, %di          # test x
+    jge     .L2               # if x >= 0, goto .L2
+    movl    %edi, %eax        # %eax = x
+    imull   %esi, %eax        # %eax = x * y
+    movl    %edi, %edx        # %edx = x
+    orl     %esi, %edx        # %edx = x | y
+    cmpw    %si, %di          # compare x : y
+    cmovge  %edx, %eax        # if x >= y, val = x | y
+    ret
+.L2:
+    cmpw    \$10, %si          # compare y : 10
+    jl      .L3               # if y < 10, return y + 12
+    movswl  %di, %eax         # sign-extend x to %eax
+    movswl  %si, %ecx         # sign-extend y to %ecx
+    cltd                      # sign-extend %eax to %edx:%eax
+    idivl   %ecx              # %eax = x / y
+.L3:
+    ret
+```
 
 ### Page 258, Practice Problem 3.23 
 
